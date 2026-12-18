@@ -2,523 +2,621 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GCMS VOC Extractor</title>
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
+        href="{{ url_for('static', filename='style.css') }}?v=20261030"
     >
-
 </head>
-
 
 <body>
 
+    <header class="appbar">
+        <div class="appbar-inner">
 
-<!-- =========================================================
-     APPLICATION HEADER
-========================================================== -->
+            <div class="brand">
+                <div class="brand-mark">GC</div>
 
-<header class="appbar">
-
-    <div class="appbar-inner">
-
-
-        <div class="brand">
-
-
-            <div class="brand-mark">
-                GC
+                <div class="brand-copy">
+                    <div class="brand-title">GCMS VOC Extractor</div>
+                    <div class="brand-subtitle">
+                        Portable GCMS Analysis Platform
+                    </div>
+                </div>
             </div>
 
-
-            <div class="brand-copy">
-
-                <div class="brand-title">
-                    GCMS VOC Extractor
-                </div>
-
-                <div class="brand-subtitle">
-                    Portable GCMS Analysis Platform
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="app-status">
-
-            <span class="status-light"></span>
-
-            System ready
-
-        </div>
-
-
-    </div>
-
-</header>
-
-
-<!-- =========================================================
-     MAIN PAGE
-========================================================== -->
-
-<main class="page">
-
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-
-        <div class="hero-left">
-
-
-            <div class="eyebrow">
-
-                <span class="eyebrow-bar"></span>
-
-                Laboratory Analysis
-
-            </div>
-
-
-            <h1>
-                GCMS VOC Extraction
-            </h1>
-
-
-            <p class="hero-description">
-
-                Upload your GCMS data, identify reference VOCs,
-                and generate a consolidated Excel results file.
-
-            </p>
-
-
-        </div>
-
-
-        <a
-            href="/vocs"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="manage-voc-button"
-        >
-
-            <span class="manage-icon">
-                ⚙
-            </span>
-
-            Manage VOC List
-
-            <span class="external-icon">
-                ↗
-            </span>
-
-        </a>
-
-
-    </section>
-
-
-    <!-- =====================================================
-         WORKFLOW
-    ====================================================== -->
-
-    <section class="workflow">
-
-
-        <div class="workflow-step active">
-
-            <div class="step-number">
-                01
-            </div>
-
-            <div>
-
-                <div class="step-title">
-                    Select data
-                </div>
-
-                <div class="step-description">
-                    Choose your GCMS folder
-                </div>
-
+            <div class="app-status">
+                <span class="status-light"></span>
+                <span>System ready</span>
             </div>
 
         </div>
+    </header>
 
 
-        <div class="workflow-line"></div>
+    <main class="page">
 
+        <section class="hero">
 
-        <div class="workflow-step">
+            <div class="hero-left">
 
-            <div class="step-number">
-                02
-            </div>
-
-            <div>
-
-                <div class="step-title">
-                    Process
+                <div class="eyebrow">
+                    <span class="eyebrow-bar"></span>
+                    Laboratory Analysis
                 </div>
 
-                <div class="step-description">
-                    Extract reference VOCs
-                </div>
+                <h1>GCMS VOC Extraction</h1>
 
-            </div>
-
-        </div>
-
-
-        <div class="workflow-line"></div>
-
-
-        <div class="workflow-step">
-
-            <div class="step-number">
-                03
-            </div>
-
-            <div>
-
-                <div class="step-title">
-                    Download
-                </div>
-
-                <div class="step-description">
-                    Receive Excel results
-                </div>
+                <p class="hero-description">
+                    Upload your GCMS data, extract reference VOCs,
+                    review UTAK standards manually, classify clinical
+                    samples, and generate a structured master dataset.
+                </p>
 
             </div>
 
-        </div>
+            <a
+                href="/vocs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="manage-voc-button"
+            >
+                <span>⚙</span>
+                Manage VOC List
+                <span class="external-icon">↗</span>
+            </a>
+
+        </section>
 
 
-    </section>
+        <section class="workflow">
+
+            <div class="workflow-step active" id="workflowStep1">
+                <div class="step-number">01</div>
+                <div>
+                    <div class="step-title">Select data</div>
+                    <div class="step-description">Choose your GCMS folder</div>
+                </div>
+            </div>
+
+            <div class="workflow-line"></div>
+
+            <div class="workflow-step" id="workflowStep2">
+                <div class="step-number">02</div>
+                <div>
+                    <div class="step-title">Extract</div>
+                    <div class="step-description">Identify reference VOCs</div>
+                </div>
+            </div>
+
+            <div class="workflow-line"></div>
+
+            <div class="workflow-step" id="workflowStep3">
+                <div class="step-number">03</div>
+                <div>
+                    <div class="step-title">Review and classify</div>
+                    <div class="step-description">Review UTAK and clinical samples</div>
+                </div>
+            </div>
+
+            <div class="workflow-line"></div>
+
+            <div class="workflow-step" id="workflowStep4">
+                <div class="step-number">04</div>
+                <div>
+                    <div class="step-title">Download</div>
+                    <div class="step-description">Generate master dataset</div>
+                </div>
+            </div>
+
+        </section>
 
 
-    <!-- =====================================================
-         UPLOAD CARD
-    ====================================================== -->
+        <!-- UPLOAD SECTION -->
+        <section class="card upload-card">
 
-    <section class="card upload-card">
+            <div class="card-heading">
 
+                <div>
+                    <div class="section-label">DATA INPUT</div>
 
-        <div class="card-heading">
+                    <h2>Upload GCMS Data</h2>
 
-
-            <div>
-
-                <div class="section-label">
-                    DATA INPUT
+                    <p>
+                        Add multiple GCMS folders one at a time, or drag
+                        multiple folders into the upload area.
+                        You can also add individual Excel files and ZIP archives.
+                        Supported formats: <strong>.xlsx</strong> and
+                        <strong>.zip</strong>.
+                    </p>
                 </div>
 
+                <div class="file-type-badge">XLSX / ZIP</div>
 
-                <h2>
-                    Select GCMS Folder
-                </h2>
+            </div>
 
+
+            <!-- FOLDER PICKER -->
+            <input
+                type="file"
+                id="folderInput"
+                webkitdirectory
+                directory
+                multiple
+                class="folder-input"
+                accept=".xlsx"
+            >
+
+
+            <!-- EXCEL AND ZIP FILE PICKER -->
+            <input
+                type="file"
+                id="filesInput"
+                multiple
+                class="folder-input"
+                accept=".xlsx,.zip,application/zip"
+            >
+
+
+            <!-- ADD FOLDER BUTTON -->
+            <label
+                for="folderInput"
+                class="upload-zone"
+            >
+
+                <div class="upload-icon">
+                    <span>↑</span>
+                </div>
+
+                <div class="upload-title">
+                    Add a GCMS Folder
+                </div>
+
+                <div class="upload-subtitle">
+                    Select one folder at a time. Click again to add another folder.
+                    You can also drag and drop multiple folders here.
+                </div>
+
+                <div class="upload-button">
+                    Add Folder / Add Another Folder
+                </div>
+
+            </label>
+
+
+            <!-- ADD EXCEL / ZIP BUTTON -->
+            <div
+                class="additional-upload-control"
+                style="margin-top: 14px; text-align: center;"
+            >
+
+                <label
+                    for="filesInput"
+                    class="upload-button"
+                    style="display: inline-block; cursor: pointer;"
+                >
+                    Add Excel Files / ZIP Archives
+                </label>
+
+                <div
+                    class="upload-subtitle"
+                    style="margin-top: 8px;"
+                >
+                    Your selections are added together. Adding another folder
+                    will not replace your previous selections.
+                </div>
+
+            </div>
+
+
+            <div id="folderName" class="folder-status">
+
+                <span class="folder-status-dot"></span>
+
+                <span class="folder-status-text">
+                    No folder selected
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILES DETECTED -->
+        <section class="card files-card">
+
+            <div class="card-heading compact">
+
+                <div>
+                    <div class="section-label">INPUT FILES</div>
+                    <h2>Files Detected</h2>
+                </div>
+
+                <div id="fileCount" class="count-badge">
+                    0 files
+                </div>
+
+            </div>
+
+
+            <div id="fileList" class="file-list">
+
+                <div class="empty-files">
+                    <div class="empty-files-icon">—</div>
+                    <div>No files selected yet.</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXTRACTION ACTION -->
+        <section class="action-card">
+
+            <div class="action-copy">
+
+                <div class="section-label">EXTRACTION</div>
+
+                <h2>Ready to analyze?</h2>
 
                 <p>
-                    Choose the folder containing your GCMS
-                    Excel files. Only <strong>.xlsx</strong>
-                    files are accepted.
+                    The extractor will analyze the selected GCMS
+                    files against the active VOC reference library.
                 </p>
 
             </div>
 
 
-            <div class="file-type-badge">
-                XLSX
+            <button
+                type="button"
+                id="processBtn"
+                class="process-button"
+                disabled
+            >
+
+                <span class="process-button-icon">▶</span>
+
+                <span class="process-button-text">
+                    Process Samples
+                </span>
+
+            </button>
+
+        </section>
+
+
+        <!-- CLASSIFICATION AND UTAK REVIEW -->
+        <section
+            id="classificationCard"
+            class="card classification-card hidden"
+        >
+
+            <div class="card-heading compact">
+
+                <div>
+                    <div class="section-label">
+                        SAMPLE CLASSIFICATION
+                    </div>
+
+                    <h2>Review and Classify Extracted Samples</h2>
+
+                    <p>
+                        Select the role of each sample. Assign a
+                        clinical classification only to clinical
+                        samples. Review UTAK standards manually.
+                    </p>
+                </div>
+
+                <div id="classificationCount" class="count-badge">
+                    0 / 0 clinical samples classified
+                </div>
+
             </div>
 
 
-        </div>
+            <div class="results-note">
 
-
-        <!-- Hidden native input -->
-
-        <input
-            type="file"
-            id="folderInput"
-            webkitdirectory
-            directory
-            multiple
-            class="folder-input"
-        >
-
-
-        <!-- Custom upload area -->
-
-        <label
-            for="folderInput"
-            class="upload-zone"
-        >
-
-
-            <div class="upload-icon">
+                <span class="results-note-icon">i</span>
 
                 <span>
-                    ↑
+                    <strong>UTAK review:</strong>
+                    Select UTAK / External Standard manually for the
+                    appropriate standard sample. Choose its review
+                    status and add notes where needed. The application
+                    does not automatically select or approve a UTAK.
                 </span>
 
             </div>
 
 
-            <div class="upload-title">
-                Choose GCMS Folder
+            <div class="classification-table-wrapper">
+
+                <table class="classification-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Sample</th>
+                            <th>Classification</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="classificationBody">
+                    </tbody>
+
+                </table>
+
             </div>
 
 
-            <div class="upload-subtitle">
-                Select the folder containing your .xlsx files
-            </div>
+            <div class="classification-footer">
 
+                <div class="classification-info">
 
-            <div class="upload-button">
-                Browse Folder
-            </div>
+                    <span class="classification-info-icon">i</span>
 
+                    <span>
+                        Clinical samples require a classification.
+                        UTAK standards and excluded samples do not
+                        require a clinical classification.
+                    </span>
 
-        </label>
-
-
-        <!-- Folder status -->
-
-        <div
-            id="folderName"
-            class="folder-status"
-        >
-
-            <span class="folder-status-dot"></span>
-
-            <span class="folder-status-text">
-                No folder selected
-            </span>
-
-        </div>
-
-
-    </section>
-
-
-    <!-- =====================================================
-         FILES DETECTED
-    ====================================================== -->
-
-    <section class="card files-card">
-
-
-        <div class="card-heading compact">
-
-
-            <div>
-
-                <div class="section-label">
-                    INPUT FILES
                 </div>
 
 
-                <h2>
-                    Files Detected
-                </h2>
+                <div class="dataset-actions">
+
+                    <button
+                        type="button"
+                        id="rawExportBtn"
+                        class="raw-export-button"
+                        disabled
+                    >
+                        <span>↓</span>
+                        Download Raw Extraction
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="generateDatasetBtn"
+                        class="generate-button"
+                        disabled
+                    >
+                        <span>↓</span>
+                        Generate Master Dataset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEW: UTAK VOC BAR PLOT VISUALIZATION -->
+        <section
+            id="utakVisualizationCard"
+            class="card utak-visualization-card hidden"
+        >
+
+            <div class="card-heading compact">
+
+                <div>
+
+                    <div class="section-label">
+                        EXTERNAL STANDARD ANALYSIS
+                    </div>
+
+                    <h2>UTAK VOC Peak Area Visualization</h2>
+
+                    <p>
+                        Visualize the extracted peak areas for all 22
+                        reference VOCs in a selected external-standard
+                        sample.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SELECT UTAK SAMPLE -->
+            <div
+                class="utak-chart-controls"
+                style="margin-bottom: 20px;"
+            >
+
+                <label
+                    for="utakSampleSelect"
+                    style="display: block; margin-bottom: 8px; font-weight: 600;"
+                >
+                    Select UTAK / External Standard Sample
+                </label>
+
+                <select
+                    id="utakSampleSelect"
+                    class="form-control"
+                    style="width: 100%; max-width: 600px;"
+                    disabled
+                >
+
+                    <option value="">
+                        Select an external-standard sample...
+                    </option>
+
+                </select>
+
+                <p
+                    style="font-size: 12px; color: #64748b; margin-top: 8px;"
+                >
+                    Only samples manually identified as UTAK / External
+                    Standard should be selected here.
+                </p>
+
+            </div>
+
+
+            <!-- CHART LEGEND -->
+            <div
+                class="utak-chart-legend"
+                style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;"
+            >
+
+                <div style="display: flex; align-items: center; gap: 7px;">
+
+                    <span
+                        style="display: inline-block; width: 12px; height: 12px; background: #3985c8; border-radius: 2px;"
+                    ></span>
+
+                    <span style="font-size: 12px;">
+                        Detected peak
+                    </span>
+
+                </div>
+
+
+                <div style="display: flex; align-items: center; gap: 7px;">
+
+                    <span
+                        style="display: inline-block; width: 12px; height: 12px; background: #d97706; border-radius: 50%;"
+                    ></span>
+
+                    <span style="font-size: 12px;">
+                        No peak detected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHART CONTAINER -->
+            <div
+                id="utakChartContainer"
+                style="
+                    width: 100%;
+                    min-height: 300px;
+                    overflow-x: auto;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 10px;
+                    padding: 16px;
+                    background: #ffffff;
+                "
+            >
+
+                <div
+                    id="utakChartPlaceholder"
+                    style="
+                        min-height: 260px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        color: #64748b;
+                        font-size: 14px;
+                    "
+                >
+
+                    Select a UTAK / External Standard sample to view
+                    its VOC peak area bar plot.
+
+                </div>
+
+
+                <!-- JAVASCRIPT WILL RENDER THE BAR CHART HERE -->
+                <div
+                    id="utakVocChart"
+                    style="width: 100%;"
+                ></div>
 
             </div>
 
 
             <div
-                id="fileCount"
-                class="count-badge"
+                class="results-note"
+                style="margin-top: 16px;"
             >
-                0 files
-            </div>
 
-
-        </div>
-
-
-        <div
-            id="fileList"
-            class="file-list"
-        >
-
-            <div class="empty-files">
-
-                <div class="empty-files-icon">
-                    —
-                </div>
-
-                <div>
-                    No files selected yet.
-                </div>
-
-            </div>
-
-        </div>
-
-
-    </section>
-
-
-    <!-- =====================================================
-         PROCESS ACTION
-    ====================================================== -->
-
-    <section class="action-card">
-
-
-        <div class="action-copy">
-
-
-            <div class="section-label">
-                EXTRACTION
-            </div>
-
-
-            <h2>
-                Ready to analyze?
-            </h2>
-
-
-            <p>
-                The extractor will analyze the selected GCMS
-                files against the active VOC reference library.
-            </p>
-
-
-        </div>
-
-
-        <button
-            id="processBtn"
-            class="process-button"
-        >
-
-            <span class="process-button-icon">
-                ▶
-            </span>
-
-            Process Samples
-
-        </button>
-
-
-    </section>
-
-
-    <!-- =====================================================
-         PROCESSING STATUS
-    ====================================================== -->
-
-    <section class="card processing-card">
-
-
-        <div class="card-heading compact">
-
-
-            <div>
-
-                <div class="section-label">
-                    SYSTEM STATUS
-                </div>
-
-
-                <h2>
-                    Processing Log
-                </h2>
-
-            </div>
-
-
-            <div class="status-badge">
-
-                <span class="status-badge-dot"></span>
-
-                Ready
-
-            </div>
-
-
-        </div>
-
-
-        <div
-            id="log"
-            class="log"
-        >
-
-            <div class="log-line">
-
-                <span class="log-dot"></span>
+                <span class="results-note-icon">i</span>
 
                 <span>
-                    Waiting for GCMS data...
+                    All 22 reference VOC names must remain visible.
+                    VOCs with no detected peak will be displayed with
+                    a zero-height bar and a visible "No peak" label.
+                    The chart uses the original extracted peak areas
+                    without modifying the raw data.
                 </span>
 
             </div>
 
-        </div>
+        </section>
 
 
-        <div class="results-note">
+        <!-- PROCESSING LOG -->
+        <section class="card processing-card">
 
-            <span class="results-note-icon">
-                ↓
-            </span>
+            <div class="card-heading compact">
 
-            Results are automatically downloaded as
-            <strong>Combined_Areas.xlsx</strong> after
-            successful extraction.
+                <div>
+                    <div class="section-label">SYSTEM STATUS</div>
+                    <h2>Processing Log</h2>
+                </div>
 
-        </div>
+                <div id="statusBadge" class="status-badge">
 
+                    <span class="status-badge-dot"></span>
 
-    </section>
+                    <span id="statusText" class="status-text">
+                        Ready
+                    </span>
 
+                </div>
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer class="footer">
-
-
-        <span>
-            GCMS VOC Extractor
-        </span>
+            </div>
 
 
-        <span>
-            Portable GCMS Analysis Platform
-        </span>
+            <div id="log" class="log">
+
+                <div class="log-line">
+                    <span class="log-dot"></span>
+                    <span>Waiting for GCMS data...</span>
+                </div>
+
+            </div>
 
 
-    </footer>
+            <div class="results-note">
+
+                <span class="results-note-icon">↓</span>
+
+                <span>
+                    After classification and review, the master
+                    workbook is downloaded as
+                    <strong>GCMS_Master_Dataset.xlsx</strong>.
+                    Raw extracted peak areas should remain unchanged.
+                </span>
+
+            </div>
+
+        </section>
 
 
-</main>
+        <footer class="footer">
+
+            <span>GCMS VOC Extractor</span>
+            <span>Portable GCMS Analysis Platform</span>
+
+        </footer>
+
+    </main>
 
 
-<script
-    src="{{ url_for('static', filename='script.js') }}"
-></script>
-
+    <script src="{{ url_for('static', filename='script.js') }}?v=20261209-utak-chart"></script>
 
 </body>
-
 </html>

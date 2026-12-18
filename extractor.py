@@ -4,6 +4,7 @@ import re
 import os
 import json
 
+
 # ==========================================================
 # LOAD VOC REFERENCE LIST
 # ==========================================================
@@ -82,6 +83,7 @@ VOC_REFERENCE = [
     ("Erucin", 19.21, 115, 0.07)
 
 ]
+
 
 # ==========================================================
 # RETENTION TIME PARSER
@@ -241,6 +243,7 @@ def extract_peaks(filepath):
 
     return peak_df
 
+
 # ==========================================================
 # MATCH THE 22 VOCs
 # ==========================================================
@@ -338,52 +341,42 @@ def extract_vocs(peak_df):
 # PROCESS ONE FILE
 # ==========================================================
 
-def process_file(filepath):
+def process_file(filepath, sample_name=None):
 
     peak_df = extract_peaks(filepath)
 
     result_df, detected_count = extract_vocs(peak_df)
 
-    sample_name = os.path.splitext(
+    if sample_name is None:
 
-        os.path.basename(filepath)
-
-    )[0]
+        sample_name = os.path.splitext(
+            os.path.basename(filepath)
+        )[0]
 
     area_df = result_df[
-
         ["VOC", "Area"]
-
     ].copy()
 
     area_df.rename(
-
         columns={
-
             "Area": sample_name
-
         },
-
         inplace=True
-
     )
 
     print(
-
         f"Processed {sample_name}"
-
     )
 
     print(
-
         f"Detected within threshold: {detected_count}/22"
-
     )
 
     return area_df
 
+
 # ==========================================================
-# PROCESS ENTIRE FOLDER
+# PROCESS ENTIRE FOLDER RECURSIVELY
 # ==========================================================
 
 def process_folder(input_folder, output_file):
@@ -392,26 +385,67 @@ def process_folder(input_folder, output_file):
 
     area_tables = {}
 
-    for filename in sorted(os.listdir(input_folder)):
+    excel_files = []
 
-        if not filename.lower().endswith((".xlsx", ".xls")):
-            continue
+    # Search the main folder and every subfolder.
+    for root, dirs, filenames in os.walk(input_folder):
 
-        # Ignore previously generated files
-        if "_VOC" in filename:
-            continue
+        dirs.sort()
 
-        if filename.startswith("~$"):
-            continue
+        for filename in sorted(filenames):
 
-        input_path = os.path.join(
-            input_folder,
-            filename
+            if not filename.lower().endswith((".xlsx", ".xls")):
+                continue
+
+            # Ignore previously generated files.
+            if "_VOC" in filename:
+                continue
+
+            # Ignore temporary Excel files.
+            if filename.startswith("~$"):
+                continue
+
+            input_path = os.path.join(
+                root,
+                filename
+            )
+
+            relative_path = os.path.relpath(
+                input_path,
+                input_folder
+            )
+
+            excel_files.append(
+                (relative_path, input_path)
+            )
+
+    excel_files.sort(
+        key=lambda item: item[0].lower()
+    )
+
+    if not excel_files:
+
+        raise ValueError(
+            "No valid GCMS Excel files were found in the uploaded folders."
         )
 
-        area_df = process_file(input_path)
+    # Process every discovered Excel file.
+    for relative_path, filepath in excel_files:
 
-        sample_name = os.path.splitext(filename)[0]
+        relative_sample_name = os.path.splitext(
+            relative_path
+        )[0]
+
+        # Preserve folder information in the sample name.
+        sample_name = relative_sample_name.replace(
+            os.sep,
+            "__"
+        )
+
+        area_df = process_file(
+            filepath,
+            sample_name
+        )
 
         area_tables[sample_name] = area_df
 
@@ -476,7 +510,7 @@ def process_folder(input_folder, output_file):
 
     combined = combined.sort_values("VOC")
 
-    # Fill only the numeric columns with 0
+    # Fill only the numeric columns with 0.
     combined.iloc[:, 1:] = combined.iloc[:, 1:].fillna(0)
 
     combined.to_excel(
